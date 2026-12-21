@@ -234,7 +234,9 @@
       links.forEach((l) => l.toggleAttribute('aria-current', l.dataset.nav === view.dataset.view));
       const heading = view.querySelector('h1, h2');
       document.title = view.dataset.view === 'home' ? `${baseTitle} · Northwestern Poker Club` : `${heading ? heading.textContent : ''} · ${baseTitle}`;
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      // Some browsers jump to the section's anchor after this runs, so reset again next frame
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => window.scrollTo(0, 0));
       closeNav();
     }
 

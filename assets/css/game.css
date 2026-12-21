@@ -52,7 +52,8 @@
 .panel-big { font-weight: 500; font-size: clamp(2rem, 1rem + 2.2vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
 .panel-need { font-weight: 600; color: var(--fg-dim); }
 .panel-need b { color: var(--fg); }
-.panel-actions { display: flex; gap: .6rem; margin-top: auto; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; }
+.game-body > * { min-width: 0; }
 .panel-actions .btn-accent { flex: 1.4; } .panel-actions .btn-ghost { flex: 1; }
 .hint { align-self: flex-start; font-weight: 700; font-size: .88rem; color: var(--lav); text-decoration: underline; text-underline-offset: 3px; }
 .hint-text { font-weight: 600; font-size: .92rem; color: var(--fg-dim); }
@@ -79,11 +80,19 @@
   .game-stats dd { font-size: 1.5rem; }
   .pc { width: 52px; }
   .community { gap: .3rem; }
-  .bet { left: auto; right: 100%; margin: 0 .8rem 0 0; flex-direction: row-reverse; }
-  .bet b { margin: 0 .5rem 0 0; }
+  .bet { position: static; margin: .2rem 0 0; }
+  .bet b { margin: 0 0 0 .5rem; }
 }
 
 /* Fancy display face for the prompt and card ranks */
 .panel-big, .pc-rank { font-family: var(--display); font-variation-settings: "opsz" 11; }
 .panel-big { font-weight: 500; letter-spacing: -0.015em; }
 .pc-rank { font-weight: 600; letter-spacing: 0; }
+
+@media (max-width: 360px) {
+  .pc { width: 42px; }
+  .community { gap: .25rem; }
+  .felt { padding-left: .5rem; padding-right: .5rem; }
+  .panel-actions .btn-accent, .panel-actions .btn-ghost { padding: 0 1rem; }
+  .game-stats div { padding: .5rem .6rem; }
+}
