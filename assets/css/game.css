@@ -1,0 +1,89 @@
+/* NU Poker — "Should you call?" playable hand */
+.game { background: var(--plum); padding: clamp(5.5rem, 10vw, 8.5rem) var(--pad); }
+.game-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+.game-stats { display: flex; gap: .6rem; }
+.game-stats div { min-width: 6.4rem; padding: .7rem 1rem; border-radius: 14px; background: var(--plum-3); }
+.game-stats dt { font-size: .75rem; font-weight: 700; color: var(--fg-faint); }
+.game-stats dd { font-weight: 600; letter-spacing: -0.03em; font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums; margin-top: .25rem; }
+.game-stats dd.up { color: var(--lav); }
+.game-body { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1rem, 2vw, 1.6rem); align-items: stretch; }
+
+/* Table */
+.felt {
+  position: relative; border-radius: 28px; padding: clamp(1.4rem, 3vw, 2.4rem) 1rem;
+  background: radial-gradient(120% 90% at 50% 0%, #3a2a5c 0%, #251b38 55%, #1c1529 100%);
+  display: grid; grid-template-rows: auto auto auto auto; align-content: space-between; justify-items: center; gap: 1.2rem; min-height: 470px;
+  box-shadow: inset 0 0 0 1px #ffffff14;
+}
+.seat { display: flex; flex-direction: column; align-items: center; gap: .55rem; position: relative; }
+.seat-name { font-size: .8rem; font-weight: 700; color: var(--fg-faint); transition: color .3s; }
+.seat-name.win { color: var(--lav); }
+.cards { display: flex; gap: .45rem; }
+.community { display: flex; gap: clamp(.35rem, .8vw, .6rem); }
+.pot { font-weight: 700; font-size: .85rem; color: var(--fg-faint); }
+.pot b { color: var(--fg); font-size: 1.05rem; margin-left: .3rem; font-variant-numeric: tabular-nums; }
+.bet { position: absolute; left: 100%; top: 58%; margin-left: 1rem; display: flex; align-items: center; transition: opacity .4s, transform .6s var(--ease-out); }
+.bet.gone { opacity: 0; transform: translate(-20px, 0); }
+.bet b { margin-left: .5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.chip { width: 22px; height: 22px; border-radius: 50%; margin-left: -13px; background: radial-gradient(circle, var(--accent) 0 36%, var(--ink) 37% 45%, var(--accent) 46%); box-shadow: 0 2px 0 #a8894a, 0 4px 8px #0008; }
+.chip:first-child { margin-left: 0; }
+
+/* Small table card (built by cards.js) */
+.pc { position: relative; width: clamp(46px, 1.8rem + 3vw, 82px); aspect-ratio: 5 / 7; perspective: 700px; }
+.pc-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s var(--ease-out); }
+.pc:not(.up) .pc-in { transform: rotateY(180deg); }
+.pc-face { position: absolute; inset: 0; border-radius: 12% / 8.5%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pc-front { background: var(--cream); color: #241c33; box-shadow: 0 10px 20px -10px #000c; }
+.pc-front.red { color: var(--red); }
+.pc-rank { position: absolute; top: 7%; left: 10%; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(.95rem, .5rem + .9vw, 1.55rem); line-height: 1; }
+.pc-front svg { position: absolute; width: 44%; height: 44%; right: 10%; bottom: 9%; }
+.pc-back { transform: rotateY(180deg); background: var(--nu); box-shadow: inset 0 0 0 3px var(--cream), 0 10px 20px -10px #000c;
+  background-image: radial-gradient(circle at 50% 50%, #ffffff22 0 18%, transparent 19%), repeating-linear-gradient(45deg, #ffffff12 0 3px, transparent 3px 9px); }
+.pc.slot:empty { border-radius: 12% / 8.5%; box-shadow: inset 0 0 0 1.5px #ffffff1f; }
+.pc.deal { animation: deal .5s var(--ease-out) both; }
+@keyframes deal { from { opacity: 0; transform: translateY(-26px) rotate(-8deg); } }
+.pc.win .pc-front { box-shadow: 0 0 0 2px var(--lav), 0 0 22px #cab0f366; }
+.pc.dim { filter: brightness(.45); transition: filter .4s; }
+
+/* Decision / result panel */
+.panel { border-radius: 28px; background: var(--plum-3); padding: clamp(1.4rem, 2.6vw, 2.2rem); display: flex; flex-direction: column; }
+.panel-ask, .panel-result { display: flex; flex-direction: column; gap: 1rem; height: 100%; }
+.panel-k { font-weight: 700; font-size: .9rem; color: var(--fg-dim); }
+.panel-big { font-weight: 500; font-size: clamp(2rem, 1rem + 2.2vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+.panel-need { font-weight: 600; color: var(--fg-dim); }
+.panel-need b { color: var(--fg); }
+.panel-actions { display: flex; gap: .6rem; margin-top: auto; }
+.panel-actions .btn-accent { flex: 1.4; } .panel-actions .btn-ghost { flex: 1; }
+.hint { align-self: flex-start; font-weight: 700; font-size: .88rem; color: var(--lav); text-decoration: underline; text-underline-offset: 3px; }
+.hint-text { font-weight: 600; font-size: .92rem; color: var(--fg-dim); }
+.eq { margin-top: .4rem; }
+.eq-row { display: flex; justify-content: space-between; font-weight: 600; color: var(--fg-dim); padding: .25rem 0; }
+.eq-row b { font-weight: 600; letter-spacing: -0.03em; font-size: 1.5rem; color: var(--fg); line-height: 1; }
+.eq-row.hi b { color: var(--lav); }
+.eq-bar { position: relative; height: 8px; margin-top: .7rem; border-radius: 8px; background: #ffffff14; }
+.eq-fill { position: absolute; inset: 0; border-radius: 8px; background: var(--lav); transform-origin: left; transform: scaleX(0); transition: transform .9s .2s var(--ease-out); }
+.eq-mark { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--fg); }
+.panel-delta { font-weight: 600; letter-spacing: -0.03em; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.panel-delta.pos { color: var(--lav); } .panel-delta.neg { color: #ff8aa8; }
+.panel-lesson { font-weight: 700; color: var(--lav); }
+.panel-result .btn-accent { margin-top: auto; }
+.panel [hidden] { display: none; }
+
+@media (max-width: 980px) {
+  .game-body { grid-template-columns: 1fr; }
+  .felt { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .game-stats { width: 100%; }
+  .game-stats div { flex: 1; min-width: 0; padding: .6rem .8rem; }
+  .game-stats dd { font-size: 1.5rem; }
+  .pc { width: 52px; }
+  .community { gap: .3rem; }
+  .bet { left: auto; right: 100%; margin: 0 .8rem 0 0; flex-direction: row-reverse; }
+  .bet b { margin: 0 .5rem 0 0; }
+}
+
+/* Fancy display face for the prompt and card ranks */
+.panel-big, .pc-rank { font-family: var(--display); font-variation-settings: "opsz" 11; }
+.panel-big { font-weight: 500; letter-spacing: -0.015em; }
+.pc-rank { font-weight: 600; letter-spacing: 0; }

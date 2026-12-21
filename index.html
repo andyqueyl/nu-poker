@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NU Poker · Northwestern Poker Club</title>
+<meta name="description" content="Northwestern's poker club, part of Northwestern Fintech. Strategy sessions, play-money game nights and freeroll tournaments.">
+<meta name="theme-color" content="#16121d">
+<meta property="og:title" content="NU Poker · Northwestern Poker Club">
+<meta property="og:image" content="assets/img/game-night-table.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/game.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-spade" viewBox="0 0 24 24"><path d="M12 2C9 6.5 4 9.3 4 13.6c0 2.6 2 4.4 4.3 4.4 1.5 0 2.7-.6 3.3-1.6-.3 2.3-1.3 3.9-3 5.6h6.8c-1.7-1.7-2.7-3.3-3-5.6.6 1 1.8 1.6 3.3 1.6 2.3 0 4.3-1.8 4.3-4.4C20 9.3 15 6.5 12 2z"/></symbol>
+  <symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 21s-8.2-5.3-8.2-11.3C3.8 6.6 6.1 4.4 8.7 4.4c1.5 0 2.7.7 3.3 1.9.6-1.2 1.8-1.9 3.3-1.9 2.6 0 4.9 2.2 4.9 5.3C20.2 15.7 12 21 12 21z"/></symbol>
+  <symbol id="s-diamond" viewBox="0 0 24 24"><path d="M12 2l7.2 10L12 22 4.8 12z"/></symbol>
+  <symbol id="s-club" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.3"/><circle cx="6.9" cy="13.6" r="4.3"/><circle cx="17.1" cy="13.6" r="4.3"/><path d="M9.2 9.5h5.6l.6 5.5H8.6z"/><path d="M10.9 13h2.2l1.8 9h-5.8z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <a class="logo" href="#home"><span class="logo-mark" aria-hidden="true"><svg><use href="#s-spade"/></svg></span>NU Poker</a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#about" data-nav="about">About</a>
+    <a href="#hand" data-nav="hand">Play a hand</a>
+    <a href="#events" data-nav="events">Events</a>
+    <a href="#board" data-nav="board">Board</a>
+    <a class="nav-join" href="#join" data-nav="join">Join</a>
+  </nav>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Menu</span><i></i><i></i></button>
+</header>
+
+<main id="main">
+
+  <section class="hero view" id="home" data-view="home" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Northwestern<br><span>Poker Club</span></h1>
+      <div class="hero-actions">
+        <a class="btn-accent" href="#join">Join the club</a>
+        <a class="btn-ghost" href="#hand">Play a hand</a>
+      </div>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="bigcard" data-card="Ts"></div>
+      <div class="bigcard" data-card="Js"></div>
+      <div class="bigcard" data-card="Qs"></div>
+      <div class="bigcard" data-card="Ks"></div>
+      <div class="bigcard" data-card="As"></div>
+    </div>
+  </section>
+
+  <section class="about paper view" id="about" data-view="about" aria-label="About" hidden>
+    <div class="about-grid">
+      <div>
+        <p class="statement">Northwestern's poker club. Weekly strategy sessions and play-money game nights.</p>
+        <dl class="facts">
+          <div class="fact"><dt>Weekly</dt></div>
+          <div class="fact"><dt>Free</dt></div>
+          <div class="fact"><dt>All levels</dt></div>
+        </dl>
+      </div>
+      <figure class="about-photo">
+        <img src="assets/img/game-night-table.jpg" alt="Friends around a wooden table mid-game, with chips and cards" width="2200" height="1467" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Game: play a hand -->
+  <section class="game view" id="hand" data-view="hand" aria-labelledby="hand-title" hidden>
+    <header class="game-head">
+      <h2 id="hand-title">Should you call?</h2>
+      <dl class="game-stats" aria-live="polite">
+        <div><dt>Stack</dt><dd id="gStack">1,000</dd></div>
+        <div><dt>Hands</dt><dd id="gHands">0</dd></div>
+        <div><dt>Right calls</dt><dd id="gRight">—</dd></div>
+      </dl>
+    </header>
+
+    <div class="game-body">
+      <div class="felt" aria-label="Poker table">
+        <div class="seat villain">
+          <span class="seat-name" id="gVillainLabel">Opponent</span>
+          <div class="cards"><span class="pc down" id="v1"></span><span class="pc down" id="v2"></span></div>
+          <div class="bet" id="gBetChips"><span class="chip"></span><span class="chip"></span><span class="chip"></span><b id="gBetAmt">$50</b></div>
+        </div>
+        <div class="community">
+          <span class="pc slot" id="b1"></span><span class="pc slot" id="b2"></span><span class="pc slot" id="b3"></span><span class="pc slot" id="b4"></span><span class="pc slot" id="b5"></span>
+        </div>
+        <p class="pot">Pot <b id="gPot">$100</b></p>
+        <div class="seat hero-seat">
+          <div class="cards"><span class="pc" id="h1"></span><span class="pc" id="h2"></span></div>
+          <span class="seat-name" id="gHeroLabel">You</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-ask" id="gAsk">
+          <p class="panel-k" id="gSpot">Hand 1 of 6</p>
+          <p class="panel-big" id="gPrompt">They bet $50 into $100.</p>
+          <p class="panel-need">Calling needs <b id="gNeed">25%</b> equity.</p>
+          <div class="panel-actions">
+            <button class="btn-accent" type="button" id="gCall">Call <span id="gCallAmt">$50</span></button>
+            <button class="btn-ghost" type="button" id="gFold">Fold</button>
+          </div>
+          <button class="hint" type="button" id="gHint" aria-expanded="false">Count my outs</button>
+          <p class="hint-text" id="gHintText" hidden></p>
+        </div>
+
+        <div class="panel-result" id="gResult" hidden aria-live="polite">
+          <p class="panel-k" id="gLuck">You hit.</p>
+          <p class="panel-big" id="gVerdict">Good call.</p>
+          <div class="eq">
+            <div class="eq-row"><span>Needed</span><b id="gResNeed">25%</b></div>
+            <div class="eq-row hi"><span>You had</span><b id="gResHave">37%</b></div>
+            <div class="eq-bar"><i class="eq-fill" id="gEqFill"></i><i class="eq-mark" id="gEqMark"></i></div>
+          </div>
+          <p class="panel-delta" id="gDelta">+150</p>
+          <p class="panel-lesson" id="gLesson"></p>
+          <button class="btn-accent" type="button" id="gNext">Next hand →</button>
+        </div>
+      </div>
+    </div>
+      <div class="learn" id="learn">
+      <h3 class="learn-title">Keep practicing</h3>
+      <div class="learn-links">
+        <a class="ll" href="https://andyqueyl.github.io/poker-solver-lab/" target="_blank" rel="noopener"><span class="ll-t">Poker Solver Lab ↗</span></a>
+        <a class="ll" href="https://www.pokernow.club/" target="_blank" rel="noopener"><span class="ll-t">PokerNow ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="events view" id="events" data-view="events" aria-labelledby="events-title" hidden>
+    <h2 id="events-title">Winter quarter</h2>
+    <ol class="ev-list">
+      <li class="ev ev-next"><span class="ev-wk">Wk 02</span><span class="ev-t">Kickoff &amp; game night</span><span class="ev-tag">Next up</span></li>
+      <li class="ev"><span class="ev-wk">Wk 03</span><span class="ev-t">Pot odds &amp; EV</span><span class="ev-tag">Strategy</span></li>
+      <li class="ev"><span class="ev-wk">Wk 05</span><span class="ev-t">Position &amp; ranges</span><span class="ev-tag">Strategy</span></li>
+      <li class="ev"><span class="ev-wk">Wk 06</span><span class="ev-t">Open tables</span><span class="ev-tag">Game night</span></li>
+      <li class="ev"><span class="ev-wk">Wk 07</span><span class="ev-t">Bluffing by the numbers</span><span class="ev-tag">Strategy</span></li>
+      <li class="ev"><span class="ev-wk">Wk 09</span><span class="ev-t">Winter freeroll</span><span class="ev-tag">Tournament</span></li>
+    </ol>
+  </section>
+
+
+  <section class="board-sec paper view" id="board" data-view="board" aria-labelledby="board-title" hidden>
+    <h2 id="board-title">The board</h2>
+    <div class="board">
+      <div class="member" data-todo="name, photo"><div class="bigcard" data-card="As"></div><p><b>Name</b><span>President</span></p></div>
+      <div class="member" data-todo="name, photo"><div class="bigcard" data-card="Kh"></div><p><b>Name</b><span>Vice President</span></p></div>
+      <div class="member" data-todo="name, photo"><div class="bigcard" data-card="Qd"></div><p><b>Name</b><span>Strategy</span></p></div>
+      <div class="member" data-todo="name, photo"><div class="bigcard" data-card="Jc"></div><p><b>Name</b><span>Events</span></p></div>
+    </div>
+  </section>
+
+  <section class="join view" id="join" data-view="join" aria-labelledby="join-title" hidden>
+    <div class="join-grid">
+      <div class="join-main">
+        <h2 id="join-title">Join NU Poker</h2>
+        <form class="signup" id="signup" data-endpoint="" novalidate data-todo="paste a Google Form or Formspree endpoint into data-endpoint">
+          <div class="field-row">
+            <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="field"><span>Northwestern email</span><input type="email" name="email" autocomplete="email" placeholder="you@u.northwestern.edu" required></label>
+          </div>
+          <fieldset class="level">
+            <legend>Experience</legend>
+            <label><input type="radio" name="level" value="new" checked><span>New to poker</span></label>
+            <label><input type="radio" name="level" value="casual"><span>Casual</span></label>
+            <label><input type="radio" name="level" value="experienced"><span>Experienced</span></label>
+          </fieldset>
+          <div class="signup-actions">
+            <button class="btn-accent" type="submit">Join the mailing list</button>
+            <a class="btn-ghost" href="#" data-todo="club email">Email</a>
+            <a class="btn-ghost" href="#" data-todo="Instagram link">Instagram</a>
+          </div>
+          <p class="signup-msg" id="signupMsg" role="status" hidden></p>
+        </form>
+      </div>
+
+      <aside class="join-card" aria-label="Club details">
+        <div class="join-cards" aria-hidden="true">
+          <div class="bigcard" data-card="Ks"></div>
+          <div class="bigcard" data-card="As"></div>
+        </div>
+        <dl class="details">
+          <div><dt>Meets</dt><dd>Weekly</dd></div>
+          <div><dt>Cost</dt><dd>Free</dd></div>
+          <div><dt>Stakes</dt><dd>Play money</dd></div>
+          <div><dt>Next up</dt><dd>Kickoff, week 2</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <span class="logo"><span class="logo-mark" aria-hidden="true"><svg><use href="#s-spade"/></svg></span>NU Poker</span>
+  <a href="https://nuft.dev" target="_blank" rel="noopener">A Northwestern Fintech group ↗</a>
+  <span>No real money at club events.</span>
+</footer>
+
+<script src="assets/js/cards.js"></script>
+<script src="assets/js/poker.js"></script>
+<script src="assets/js/game.js"></script>
+<script src="assets/js/signup.js"></script>
+<script>
+  // Pages: the header switches between views (#home, #about, #hand, #events, #board, #join)
+  (function () {
+    const views = [...document.querySelectorAll('[data-view]')];
+    const links = [...document.querySelectorAll('[data-nav]')];
+    const btn = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('nav');
+    const baseTitle = 'NU Poker';
+
+    function closeNav() {
+      btn.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('open');
+    }
+
+    function show(name) {
+      const view = views.find((v) => v.dataset.view === name) || views[0];
+      views.forEach((v) => { v.hidden = v !== view; });
+      view.classList.remove('enter');
+      void view.offsetWidth;
+      view.classList.add('enter');
+      links.forEach((l) => l.toggleAttribute('aria-current', l.dataset.nav === view.dataset.view));
+      const heading = view.querySelector('h1, h2');
+      document.title = view.dataset.view === 'home' ? `${baseTitle} · Northwestern Poker Club` : `${heading ? heading.textContent : ''} · ${baseTitle}`;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      closeNav();
+    }
+
+    const current = () => location.hash.replace('#', '') || 'home';
+    window.addEventListener('hashchange', () => show(current()));
+    show(current());
+
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('open', open);
+    });
+  })();
+</script>
+</body>
+</html>
